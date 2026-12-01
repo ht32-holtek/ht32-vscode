@@ -16,7 +16,7 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 |---|------|------|
 | **1** | HT32 活动栏图标 | 点击打开 HT32 面板 |
 | **2** | 项目文件树 | 源代码组：右键可添加/移除文件与组 |
-| **3** | 工具栏 | 快速操作按钮：**Build**、**Clean**、**Download**、**Debug**、**Settings** 等<br>工具栏最右侧的 **`···`（更多操作）** 按钮内含 **Open Project**、**Close Project** 与 **Create Project** |
+| **3** | 工具栏 | 快速操作按钮：**编译**、**清理**、**烧录**、**调试**、**打开设置** 等<br>工具栏最右侧的 **`···`（更多操作）** 按钮内含 **新建项目**、**打开项目**、**转换 uVision 项目**、**转换 HT32-IDE 项目** 与 **关闭项目** |
 | **4** | 编辑器 | 主代码编辑区：显示任何打开中的源文件 |
 | **5** | Configuration Wizard 控件 | 打开含有 Configuration Wizard 语法的文件时出现于右上角<br>**预览图标**：可直接打开可视化向导<br>**Text Editor ▼** 下拉菜单：可切换文字编辑器与向导视图 |
 | **6** | 底部面板 | **Problems**：编译错误与警告<br>**Output**：扩展与调试器 log<br>**Debug Console**：调试输出<br>**Terminal**：Make 编译的原始输出 |
@@ -30,7 +30,7 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 | 功能 | 说明 |
 |------|------|
 | **创建新项目** | 向导式项目生成器，支持 HT32 FWLib（标准系列与 49x 系列） |
-| **导入 uVision** | 导入 Keil `.uvprojx` / `.uvmpw` 项目，自动生成 Makefile、链接脚本、clangd 设置 |
+| **导入 uVision** | 导入 Keil `.uvprojx` / `.uvmpw` 项目；支持单项目与多项目工作区 |
 | **导入 HT32-IDE** | 导入一个或多个 Eclipse CDT `.project`/`.cproject` 项目文件夹 |
 | **编译 / 清除** | 一键或工具栏按钮；支持复合式 Post-Build 任务 |
 | **调试** | Cortex-Debug + pyOCD（默认）或内置 OpenOCD；支持 Flash & Debug 或 Attach 模式 |
@@ -38,7 +38,7 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 | **项目设置** | 提供编译器标志、调试接口、Post-Build 命令的 WebView 设置面板 |
 | **项目文件树** | 源代码组视图，支持添加/移除文件与组 |
 | **设置向导** | HT32 配置文件可视化编辑器（`conf.h`、`usbdconf.h`、`startup.s`），兼容 Keil 向导语法 |
-| **Code Intelligence (clangd)** | 自动生成 `.clangd` 与各项目独立的 `compile_commands.json` |
+| **Code Intelligence (C/C++)** | 自动配置 C/C++ IntelliSense：每个项目独立的 include 路径、定义与编译器标志 |
 
 ---
 
@@ -72,6 +72,7 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 
 1. VS Code → 扩展 → `...` → **Install from VSIX...**
 2. 选取 `ht32-vscode-x.x.x.vsix`
+> **注意：** 安装完成后请点选右下角提示的 **Reload Window** 重新加载窗口。
 
 > **注意：** VS Code 会自动从 Marketplace 寻找并安装扩展的依赖包。
 > 若依赖包尚未发布至 Marketplace，安装将会失败。
@@ -89,8 +90,24 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 
 1. 扩展搜索栏输入 `Holtek HT32 VS Code Extension`（或直接搜索 `holtek` / `ht32` 即可找到）
 2. 点击 **Install**
+> **注意：** 安装完成后请点选右下角提示的 **Reload Window** 重新加载窗口。
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/3.jpg" width="300" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
+
+---
+
+<br>
+
+**方法三：从 HT32 面板更新（已安装旧版时）**
+
+HT32 面板下方的**更新扩展**区块提供两个入口：
+
+| 按钮 | 说明 |
+|------|------|
+| **在线更新** | 自动从 Marketplace 下载最新版本并安装 |
+| **从 VSIX 安装** | 手动选取 `.vsix` 文件安装指定版本 |
+
+> **注意：** 安装完成后请点选右下角提示的 **Reload Window** 重新加载窗口。
 
 ---
 
@@ -100,7 +117,7 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 
 安装后，左侧**活动栏**出现 **HT32 图标**，点击展开 HT32 面板。
 
-**项目未打开时**，主画面依次显示创建与打开项目的按钮、查看说明文档的链接、转换 uVision 与 HT32-IDE 项目的按钮，以及在线更新扩展、从 VSIX 安装、在线更新 Device Packs 与从文件安装 Pack 的快速入口。若曾打开过项目，下方会列出最近打开列表，点击即可直接打开。
+**项目未打开时**，主画面依次显示创建与打开项目的按钮、查看说明文档的链接、转换 uVision 与 HT32-IDE 项目的按钮，以及更新设备套件（在线更新、从 Pack 文件安装）与更新扩展（在线更新、从 VSIX 安装）的快速入口。若曾打开过项目，下方会列出最近打开列表，点击即可直接打开。
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/4-s.jpg" width="300" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
@@ -112,21 +129,25 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 
 | 按钮 | 功能 |
 |------|------|
-| Build | 编译 |
-| Debug | 通过 pyOCD 或 OpenOCD 启动 Cortex-Debug 调试（Flash & Debug 或 Attach 模式） |
-| Clean | 删除 `build/` 输出目录 |
-| Download | 烧录固件（不启动调试） |
-| Erase Flash | 清除整颗芯片的 Flash（chip erase） |
-| Settings | 打开项目设置 |
-| Generate Build & Debug Config | 重新生成 `tasks.json` 与 `launch.json` |
+| 编译 | 编译 |
+| 调试 | 通过 pyOCD 或 OpenOCD 启动 Cortex-Debug 调试（Flash & Debug 或 Attach 模式） |
+| 清理 | 删除 `build/` 输出目录 |
+| 烧录 | 烧录固件（不启动调试） |
+| 清除 Flash | 清除整颗芯片的 Flash（chip erase） |
+| 打开设置 | 打开项目设置 |
+| 生成编译与调试配置 | 重新生成 `tasks.json` 与 `launch.json` |
 
 **`···`（更多操作）** 菜单另外包含：
 
 | 项目 | 功能 |
 |------|------|
-| Create Project | 打开创建项目向导 |
-| Open Project | 打开 `.ht32vs` 项目文件 |
-| Close Project | 关闭当前加载的项目 |
+| 新建项目 | 打开创建项目向导 |
+| 打开项目 | 打开 `.ht32vs` 项目文件 |
+| *（分隔线）* | |
+| 转换 uVision 项目 | 导入 Keil `.uvprojx` / `.uvmpw` 项目 |
+| 转换 HT32-IDE 项目 | 导入一个或多个 Eclipse CDT `.project` 文件夹 |
+| *（分隔线）* | |
+| 关闭项目 | 关闭当前加载的项目 |
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/more_actions.jpg" width="300" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
@@ -138,12 +159,12 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/5-1.jpg" width="300" style="border:1px solid #ccc; border-radius:4px; padding:3px;"><br>
 
-将鼠标移至根节点即可显示两个按钮：**Add New Project** 与 **Add Existing Project**：
+将鼠标移至根节点即可显示两个按钮：**添加新子项目** 与 **添加现有子项目**：
 
 | 按钮 | 功能 |
 |------|------|
-| **Add New Project** | 执行向导，在同一文件夹创建新子项目 |
-| **Add Existing Project** | 从同一文件夹选取已转换或创建的项目 |
+| **添加新子项目** | 执行向导，在同一文件夹创建新子项目 |
+| **添加现有子项目** | 从同一文件夹选取已转换或创建的项目 |
 
 <br>
 
@@ -151,12 +172,11 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 
 | 对象 | 操作 |
 |------|------|
-| 树状根节点（`.ht32vs`） | Rename Project File（重命名）|
-| 子项目节点 | Move Up（上移）、Move Down（下移）、Open Folder in Explorer（打开项目文件夹）、Remove Project（从列表移除）、Add Group（添加组） |
-| 组 | Add New Files（新建文件）、Add Existing Files（加入现有文件）、Add Group（在此组下添加子组）、Remove / Delete...（移除或删除） |
-| 组文件夹 | Add New Files（新建文件）、Add Existing Files（加入现有文件）、Add Group（在此组下添加子组）、Remove / Delete...（移除或删除） |
-| 文件 | File Settings（排除编译 / Execute-only / ROM region）、Remove / Delete...（移除或从磁盘删除） |
-| Linker 文件（`.ld`） | Remove / Delete...（移除或从磁盘删除） |
+| 树状根节点（`.ht32vs`） | 重命名项目文件 |
+| 子项目节点 | 上移、下移、在资源管理器中打开文件夹、移除项目（从列表移除）、添加组 |
+| 组 | 新建文件、加入现有文件、添加组（在此组下添加子组）、移除 / 删除... |
+| 文件 | 文件设置...（排除编译 / Execute-only / ROM region）、移除 / 删除... |
+| Linker 文件（`.ld`） | 移除 / 删除... |
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/12.jpg" width="300" style="border:1px solid #ccc; border-radius:4px; padding:3px;"><br>
 ---
@@ -172,8 +192,8 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 | 方式 | 说明 |
 |------|------|
 | **双击 `.ht32vs`** | 在文件管理器双击 `.ht32vs` 文件，直接打开项目 |
-| **Open Project** | 通过欢迎画面的 **Open** 按钮、`···` 菜单或 `HT32: Open Project` 命令浏览并打开 `.ht32vs` 项目文件 |
-| **Recent Projects** | 点击最近打开列表中的任一项目（项目未打开时显示） |
+| **打开项目** | 通过欢迎画面的 **打开项目** 按钮、`···` 菜单或 `HT32: 打开项目` 命令浏览并打开 `.ht32vs` 项目文件 |
+| **最近的项目** | 点击最近打开列表中的任一项目（项目未打开时显示） |
 
 ### 管理子项目
 
@@ -181,10 +201,10 @@ Holtek HT32 系列 Cortex-M 微控制器（M0+/M3/M4）专用 VS Code 扩展。�
 
 | 操作 | 方式 |
 |------|------|
-| **添加子项目（新建）** | 将鼠标移至根节点 → **Add New Project** — 执行创建项目向导，添加子项目。向导中的**项目文件夹**固定为当前已打开的项目文件夹，无法更改。 |
-| **添加子项目（现有）** | 将鼠标移至根节点 → **Add Existing Project** — 从同一文件夹中选取已转换或创建的项目 |
-| **移除子项目** | 在项目节点右键 → **Remove Project**，从列表中移除（磁盘上的文件不会删除）。仅剩一个子项目时无法执行。 |
-| **上移 / 下移** | 在项目节点右键 → **Move Up** 或 **Move Down**，调整子项目在 **Build All** 时的编译顺序。 |
+| **添加子项目（新建）** | 将鼠标移至根节点 → **添加新子项目** — 执行创建项目向导，添加子项目。向导中的**项目文件夹**固定为当前已打开的项目文件夹，无法更改。 |
+| **添加子项目（现有）** | 将鼠标移至根节点 → **添加现有子项目** — 从同一文件夹中选取已转换或创建的项目 |
+| **移除子项目** | 在项目节点右键 → **移除项目**，从列表中移除（磁盘上的文件不会删除）。仅剩一个子项目时无法执行。 |
+| **上移 / 下移** | 在项目节点右键 → **上移** 或 **下移**，调整子项目在 **Build All** 时的编译顺序。 |
 
 当前只有**一个**子项目，添加第二个时将提示输入**多项目文件名**（默认为项目根目录名称）。确认后生成：
 
@@ -221,19 +241,19 @@ MyProject/
 
 > 使用前请先从 Holtek 官网下载并准备好 HT32 FWLib。
 
-1. HT32 面板 → **Create Project**
+1. HT32 面板 → **新建项目**
 2. 按向导步骤选择：
 
 | 步骤 | 内容 |
 |------|------|
 | ① | 选择 **HT32 FWLib 根目录** |
 | ② | 选择 **MCU 型号** |
-| ③ | 选择输出类型：**Executable (.elf)** 或 **Library (.a)** |
+| ③ | 选择输出类型：**可执行文件 (.elf)** 或 **库文件 (.a)** |
 | ④ | 输入**项目名称**和保存位置 |
 
-> **Library (.a)：** 生成静态库而非可执行文件。创建后只有一个空的 `.c` 文件作为起点——加入你的源代码并实现库内容即可。
+> **库文件 (.a)：** 生成静态库而非可执行文件。创建后只有一个空的 `.c` 文件作为起点——加入你的源代码并实现库内容即可。
 
-<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/6.jpg" width="450" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
+<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/6-s.jpg" width="450" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
 <br>
 
@@ -241,7 +261,6 @@ MyProject/
 
 ```
 MyProject/                 ← 用户命名的项目文件夹
-├── .clangd                ← 打开项目时自动生成（clangd 设置）
 └── HT32_VSCode/           ← VS Code workspace root
     ├── .vscode/
     │   ├── tasks.json
@@ -262,7 +281,6 @@ MyProject/                 ← 用户命名的项目文件夹
         └── GNU_ARM/       ← 自动生成的 GCC 支持文件
             ├── startup_ht32fxxxx_gcc_xx.s
             ├── linker.ld
-            ├── syscalls.c
             └── ht32_stack_analysis.c
 ```
 
@@ -276,7 +294,7 @@ MyProject/                 ← 用户命名的项目文件夹
 
 ## 导入 Keil uVision 项目
 
-1. HT32 面板 → **Convert uVision Project**
+1. HT32 面板 → **转换 uVision 项目**
 2. 选取 `.uvprojx`（单一项目）或 `.uvmpw`（多项目）
 
 `.uvmpw` 可**一次转换所有子项目**，每个子项目各生成一个独立的目录，目录名称即为 `.uvprojx` 的文件名。
@@ -327,7 +345,7 @@ MyProject/                 ← 用户命名的项目文件夹
 
 ## 导入 HT32-IDE 项目
 
-1. HT32 面板 → **Convert HT32-IDE Projects**
+1. HT32 面板 → **转换 HT32-IDE 项目**
 2. 选取一个或多个包含 `.project` / `.cproject` 的**项目文件夹**
 
 每个选取的文件夹各自转换为 `HT32_VSCode/` 内的独立目录，共用 `HT32_VSCode/GNU_ARM/` 存放 startup、链接脚本与自动生成的 C 文件。生成的目录结构及**项目树**组织方式，与导入 uVision 项目相同。
@@ -340,12 +358,12 @@ MyProject/                 ← 用户命名的项目文件夹
 
 ## 构建
 
-- 点击工具栏的 **Build**
+- 点击工具栏的 **编译**
 - 或按 `Ctrl+Shift+B`（直接执行默认构建任务 **Build (make)**）
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/8.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
-多项目时，工具栏的 **Build**、**Debug**、**Clean**、**Download** 按钮会弹出**快速选取列表**让用户选择要操作哪个子项目。**Build** 与 **Clean** 另有 **Build All** / **Clean All** 选项，可依次处理所有子项目。编译顺序与**项目树**的排列顺序相同，可在项目节点上右键 **Move Up / Move Down** 调整。
+多项目时，工具栏的 **编译**、**调试**、**清理**、**烧录** 按钮会弹出**快速选取列表**让用户选择要操作哪个子项目。**编译** 与 **清理** 另有 **全部 Build** / **全部 Clean** 选项，可依次处理所有子项目。编译顺序与**项目树**的排列顺序相同，可在项目节点上右键 **上移 / 下移** 调整。
 
 <br>
 
@@ -359,7 +377,7 @@ MyProject/                 ← 用户命名的项目文件夹
 
 ## 清除
 
-- 点击工具栏的 **Clean**，或按 **Ctrl+Alt+C**
+- 点击工具栏的 **清理**，或按 **Ctrl+Alt+C**
 - 删除 `HT32_VSCode/Project/build/`（或 `HT32_VSCode/Project_xxx/build/`）目录下所有编译输出
 
 ---
@@ -370,23 +388,23 @@ MyProject/                 ← 用户命名的项目文件夹
 
 > **Cortex-Debug** 为依赖包，安装本扩展时会自动一并安装。
 
-烧录（Download）与调试（Debug）皆通过同一**调试服务器**执行，可在**设置 → Debugger → Debug Server** 切换：
+烧录与调试皆通过同一**除错服务器**执行，可在**设置 → 调试器 → 除错服务器** 切换：
 
-| 调试服务器 | 说明 |
+| 除错服务器 | 说明 |
 |-----------|------|
 | **PyOCD**（默认） | 免安装驱动；首次使用时自动安装 |
 | **OpenOCD** | 已内置；可作为备选方案 |
 
 > 若使用 J-Link 搭配 OpenOCD，Windows 需将驱动更换为 WinUSB；搭配 pyOCD 则保留原厂驱动即可。
 
-所有相关设置详见「[项目设置 → Debugger 选项卡](#debugger-选项卡)」。
+所有相关设置详见「[项目设置 → 调试器 选项卡](#调试器-选项卡)」。
 
 ### 烧录固件（Download）
 
 > 需要连接支持的调试器（CMSIS-DAP / J-Link / ST-Link）
 
 1. 确认调试器已连接并驱动正常
-2. 点击工具栏的 **Download**，或按 **Ctrl+Alt+D**
+2. 点击工具栏的 **烧录**，或按 **Ctrl+Alt+D**
 3. 固件自动烧录，终端显示进度
 
 ### 清除 Flash（Erase Flash）
@@ -394,13 +412,13 @@ MyProject/                 ← 用户命名的项目文件夹
 清除整颗芯片的 Flash，不烧录新固件。适用于现有固件损坏或需要完全清除的情况。
 
 1. 确认调试器已连接
-2. 点击工具栏的 **Erase Flash**
+2. 点击工具栏的 **清除 Flash**
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/10.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
 ### 调试（Debug）
 
-1. 点击工具栏的 **Debug**
+1. 点击工具栏的 **调试**
 2. 自动编译、烧录，并开始调试
 
 ### Attach（附接到运行中的目标）
@@ -411,7 +429,7 @@ MyProject/                 ← 用户命名的项目文件夹
 2. 按 **F5** 或打开**运行和调试**（Ctrl+Shift+D）
 3. 从下拉菜单选择 **HT32 PyOCD Attach**（或 **HT32 OpenOCD Attach**）
 
-> Attach 不会编译也不会烧录，直接附接到运行中的目标，不会重置目标。
+> 附加模式不会编译也不会烧录，直接附接到运行中的目标，不会重置目标。
 
 | 模式 | 说明 |
 |------|------|
@@ -535,20 +553,20 @@ Error: Failed to read memory at 0x4xxxxxxx
 
 | 栏位 | 说明 |
 |------|------|
-| **Target** | ELF 文件名（输出名称） |
-| **Stack Top Addr (Start)** | 堆栈顶端（最高地址） |
-| **Stack Bottom Addr (End/Limit)** | 堆栈底端（堆栈限制地址） |
-| **Stack Size** | 堆栈总大小 |
-| **Current Usage** | 最近一次调试器暂停时的堆栈使用量 |
-| **Peak Usage** | 最高堆栈使用量（需启用 watermark 跟踪，见下方说明） |
-| **Peak Addr** | 最高使用量发生的内存地址 |
+| **目标** | ELF 文件名（输出名称） |
+| **堆栈顶端地址（起始）** | 堆栈顶端（最高地址） |
+| **堆栈底端地址（末端/上限）** | 堆栈底端（堆栈限制地址） |
+| **堆栈大小** | 堆栈总大小 |
+| **当前使用量** | 最近一次调试器暂停时的堆栈使用量 |
+| **峰值使用量** | 最高堆栈使用量（需启用 watermark 跟踪，见下方说明） |
+| **峰值地址** | 最高使用量发生的内存地址 |
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/21.jpg" width="700" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
 
-### 启用 Peak（watermark）跟踪
+### 启用峰值（watermark）跟踪
 
-默认 **Peak Usage** 栏位显示提示信息。若需显示实际峰值：
+默认 **峰值使用量** 栏位显示提示信息。若需显示实际峰值：
 
 1. 在 `ht32f5xxxx_conf.h`（或 `ht32f1xxxx_conf.h`）中将 `HTCFG_STACK_USAGE_ANALYSIS` 设为 `1`；49x 系列请在 conf.h 中手动添加此定义
 2. 在启动时调用一次 `StackUsageAnalysisInit(0)`（RTOS scheduler 或主循环之前）
@@ -562,7 +580,7 @@ int main(void) {
 }
 ```
 
-两个条件缺一不可；若未满足，**Peak Usage** 栏位会显示提示信息而非数值。
+两个条件缺一不可；若未满足，**峰值使用量** 栏位会显示提示信息而非数值。
 
 ---
 
@@ -570,21 +588,21 @@ int main(void) {
 
 ## 项目设置
 
-点击工具栏的 **Settings** 打开设置面板，面板分为四个选项卡：
+点击工具栏的 **打开设置** 打开设置面板，面板分为四个选项卡：
 
-### Compiler 选项卡
+### 编译器 选项卡
 
 | 设置项目 | 说明 |
 |----------|------|
-| Optimization | `-O0` / `-O1` / `-O2` / `-O3` / `-Os`（默认）/ `-Og` |
-| Debug Info | `-g3`（默认，完整 debug）/ `-g`（标准）/ `-g1`（仅行号）/ `-g0`（无，release 用）|
-| Float ABI | `soft`（M0/M3）/ `softfp` / `hard`（M4F） |
+| 优化级别 | `-O0` / `-O1` / `-O2` / `-O3` / `-Os`（默认）/ `-Og` |
+| Debug 信息 | `-g3`（默认，完整 debug）/ `-g`（标准）/ `-g1`（仅行号）/ `-g0`（无，release 用）|
+| 浮点 ABI | `soft`（M0/M3）/ `softfp` / `hard`（M4F） |
 | FPU | `none` / `fpv4-sp-d16`（M4F）/ `fpv5-sp-d16`（M7）/ `fpv5-d16`（M7） |
-| LTO | 启用 `-flto` |
-| Include Paths | 所有 `-I` 搜索路径，写入 `includes.list`；转换时自动填入，可在此添加额外路径 |
-| C Defines | 预处理器定义，写入 `defines.list`；转换时自动填入，可在此添加额外定义 |
-| ASM Defines | 汇编器预处理器定义，写入 `adefines.list`；转换时自动填入，可在此添加额外定义 |
-| Extra CFLAGS | 附加编译标志，例如 `-DDEBUG` |
+| 链接时优化 | 启用 `-flto` |
+| Include 路径 | 所有 `-I` 搜索路径，写入 `includes.list`；转换时自动填入，可在此添加额外路径 |
+| C 定义 | 预处理器定义，写入 `defines.list`；转换时自动填入，可在此添加额外定义 |
+| ASM 定义 | 汇编器预处理器定义，写入 `adefines.list`；转换时自动填入，可在此添加额外定义 |
+| 额外 CFLAGS | 附加编译标志，例如 `-DDEBUG` |
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/15-1.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/15-2.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
@@ -593,38 +611,40 @@ int main(void) {
 
 <br>
 
-### Linker 选项卡
+### 链接器 选项卡
 
 | 设置项目 | 说明 |
 |----------|------|
-| Dead Code Elimination | 启用 `-ffunction-sections -fdata-sections -Wl,--gc-sections`（默认开启）— 移除未使用的函数与数据 |
-| C Runtime Library | `nano`（newlib-nano）/ `nosys`（不使用 syscalls）— 可同时勾选 |
-| printf float | 启用浮点 printf（`-u _printf_float`） |
-| scanf float | 启用浮点 scanf（`-u _scanf_float`） |
-| Libraries (-l) | 要链接的库名称。输入名称时不需加 `lib` 前缀，例如输入 `MyDSP`，GCC 会在搜索路径中寻找 `libMyDSP.a`。若要直接加入预建 `.a` 文件（不通过搜索路径），请在工程视图的组上右键，选择**加入文件至组**。 |
-| Search Paths (-L) | GCC 搜索库的目录（`-L"dir"`）。将含有 `.a` 文件的文件夹加入此处，再于上方 Libraries (-l) 填入对应的库名。 |
-| Extra LDFLAGS | 直接传给链接器的附加标志。常见用途：`-Wl,--wrap=FunctionName`（拦截并替换特定函数）、`-Wl,--defsym=__heap_size=0x400`（覆盖链接器符号值）。完整选项请参考 [GNU ld manual](https://sourceware.org/binutils/docs/ld/)。 |
-| Linker Scripts | 链接脚本路径（相对于 build 目录） |
+| 移除无用代码 | 启用 `-ffunction-sections -fdata-sections -Wl,--gc-sections`（默认开启）— 移除未使用的函数与数据 |
+| C 运行时库 | `nano`（newlib-nano）/ `nosys`（不使用 syscalls）— 可同时勾选 |
+| nano printf 支持浮点数 | 启用浮点 printf（`-u _printf_float`） |
+| nano scanf 支持浮点数 | 启用浮点 scanf（`-u _scanf_float`） |
+| 库 (-l) | 要链接的库名称。输入名称时不需加 `lib` 前缀，例如输入 `MyDSP`，GCC 会在搜索路径中寻找 `libMyDSP.a`。若要直接加入预建 `.a` 文件（不通过搜索路径），请在工程视图的组上右键，选择**加入文件至组**。 |
+| 搜索路径 (-L) | GCC 搜索库的目录（`-L"dir"`）。将含有 `.a` 文件的文件夹加入此处，再于上方 库 (-l) 填入对应的库名。 |
+| 额外 LDFLAGS | 直接传给链接器的附加标志。常见用途：`-Wl,--wrap=FunctionName`（拦截并替换特定函数）、`-Wl,--defsym=__heap_size=0x400`（覆盖链接器符号值）。完整选项请参考 [GNU ld manual](https://sourceware.org/binutils/docs/ld/)。 |
+| Linker Script | 链接脚本路径（相对于 build 目录） |
+
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/15-3.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
 ---
 
 <br>
 
-### Debugger 选项卡
+### 调试器 选项卡
 
 | 设置项目 | 说明 |
 |----------|------|
-| **Debug Server** | **`PyOCD`**（默认）/ `OpenOCD` |
-| Debug Interface | `CMSIS-DAP`（e-Link32）/ `J-Link` / `ST-Link` |
-| Adapter Serial | 指定调试器序列号（空白 = 自动） |
-| Adapter Speed | 传输速率 kHz（空白 = 接口默认） |
-| Debug Level | 1~4 逐渐详细（默认 1）|
-| DFP Path | 自定义 DFP 路径 |
-| SVD File | 外设寄存器 SVD 文件（空白 = 自动检测） |
-| Erase Mode | `erase_sector`（默认）/ `erase_chip` |
+| **除错服务器** | **`PyOCD`**（默认）/ `OpenOCD` |
+| 除错接口 | `CMSIS-DAP`（e-Link32）/ `J-Link` / `ST-Link` |
+| 探针序列号 | 指定探针序列号（空白 = 自动） |
+| 探针速度 | 传输速率 kHz（空白 = 接口默认） |
+| 除错级别 | 1~4 逐渐详细（默认 1）|
+| DFP 路径 | 自定义 DFP 路径 |
+| SVD 文件 | 外设寄存器 SVD 文件（空白 = 自动检测） |
+| 擦除模式 | `erase_sector`（默认）/ `erase_chip` |
+| 下载后重置 | Flash 下载完成后重置并运行（默认：启用）；取消勾选则烧录完成后保持 halt |
 | Smart Flash | （仅 PyOCD）跳过未更改页面，加速重复烧录； |
-| Flash Loaders | 附加外部 Flash Loader（例如 SPI Flash） |
+| Flash Loader | 附加外部 Flash Loader（例如 SPI Flash） |
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/17.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/16.png" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
@@ -635,26 +655,26 @@ int main(void) {
 
 <br>
 
-### Build 选项卡
+### 构建 选项卡
 
 | 设置项目 | 说明 |
 |----------|------|
-| Output Filename | 自定义输出文件名（留空则沿用转换时的名称） |
-| Post-Build | Build 后执行的命令（工作目录：`${workspaceFolder}` = `HT32_VSCode/`） |
+| 输出文件名 | 自定义输出文件名（留空则沿用转换时的名称） |
+| 构建后命令 | Build 后执行的命令（工作目录：`${workspaceFolder}` = `HT32_VSCode/`） |
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/15-4.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
 <br>
 
-### Common 区块
+### 通用 区块
 
 显示于 Settings 面板下方，所有项目块之后。设置保存于 VS Code 机器设置（User Settings），所有项目共用。
 
 | 设置项目 | 说明 |
 |----------|------|
-| Build Before Debug (F5) | 取消勾选后，F5 直接烧录并启动调试，不重新编译（默认：勾选） |
-| GCC Path | `arm-none-eabi-gcc` 路径（空白 = 自动检测） |
-| OpenOCD Path | OpenOCD 路径（空白 = 使用内置 OpenOCD） |
+| 调试前先构建 (F5) | 取消勾选后，F5 直接烧录并启动调试，不重新编译（默认：勾选） |
+| GCC 路径 (arm-none-eabi-gcc) | `arm-none-eabi-gcc` 路径（空白 = 自动检测） |
+| OpenOCD 路径 | OpenOCD 路径（空白 = 使用内置 OpenOCD） |
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/15-5.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
@@ -702,9 +722,9 @@ int main(void) {
 
 <br>
 
-## Code Intelligence（clangd）
+## Code Intelligence（C/C++ Extension）
 
-导入或创建项目后，打开项目时自动为每个项目生成 `.clangd` 与独立的 `compile_commands.json`，提供完整的代码智能识别支持。多项目时，在项目树点选任意节点，`.clangd` 会自动切换至该项目的 `compile_commands.json`。
+导入或创建项目后，C/C++ 代码智能识别（IntelliSense）会自动配置完成。多项目时，在项目树切换至不同项目，IntelliSense 会自动更新为该项目的编译器标志与 include 路径。
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/13.jpg" width="700" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/14.jpg" width="700" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
@@ -718,26 +738,26 @@ int main(void) {
 
 | 命令 | 说明 |
 |------|------|
-| `HT32: Create Project` | 打开创建项目向导 |
-| `HT32: Open Project` | 浏览并打开 `.ht32vs` 项目文件 |
-| `HT32: Convert uVision Project` | 导入 Keil `.uvprojx` / `.uvmpw` |
-| `HT32: Convert HT32-IDE Projects` | 导入 Eclipse CDT `.project` |
-| `HT32: Build` | 执行构建任务 |
-| `HT32: Download` | 烧录固件 |
-| `HT32: Erase Flash` | 清除整颗芯片的 Flash（chip erase） |
-| `HT32: Debug` | 启动调试工作阶段 |
-| `HT32: Clean` | 清除编译输出 |
-| `HT32: Open Settings` | 打开项目设置 |
-| `HT32: Generate Build & Debug Config` | 重新生成 `tasks.json` 与 `launch.json` |
-| `HT32: Regenerate compile_commands.json` | 重新生成供 clangd 使用的 `compile_commands.json`；多项目工作区会显示 QuickPick，可选择单一项目或 **All Projects** |
-| `HT32: Regenerate Makefile` | 从 `project.meta.json` 重新生成 `Makefile`；多项目工作区会显示 QuickPick，可选择单一项目或 **All Projects** |
-| `HT32: Close Project` | 关闭当前加载的项目 |
-| `HT32: Clear Recent Projects` | 清除最近打开列表 |
-| `HT32: Refresh Stack Usage` | 手动刷新 Stack Usage Analysis 面板 |
-| `HT32: Update Extension (Online)` | 从 VS Code Marketplace 检查新版本并自动安装 |
-| `HT32: Install Extension from VSIX` | 打开文件选择器，安装本机 `.vsix` 包 |
-| `HT32: Update Device Packs (Online)` | 从 Holtek 官网下载并安装缺少的 DFP packs |
-| `HT32: Install Device Pack from File` | 打开文件选择器，安装一个或多个本机 `.pack` 文件 |
+| `HT32: 新建项目` | 打开创建项目向导 |
+| `HT32: 打开项目` | 浏览并打开 `.ht32vs` 项目文件 |
+| `HT32: 转换 uVision 项目` | 导入 Keil `.uvprojx` / `.uvmpw` |
+| `HT32: 转换 HT32-IDE 项目` | 导入 Eclipse CDT `.project` |
+| `HT32: 编译` | 执行构建任务 |
+| `HT32: 烧录` | 烧录固件 |
+| `HT32: 清除 Flash` | 清除整颗芯片的 Flash（chip erase） |
+| `HT32: 调试` | 启动调试会话 |
+| `HT32: 清理` | 清除编译输出 |
+| `HT32: 打开设置` | 打开项目设置 |
+| `HT32: 生成编译与调试配置` | 重新生成 `tasks.json` 与 `launch.json` |
+| `HT32: 重新生成 compile_commands.json` | 重新生成供 C/C++ IntelliSense 使用的 `compile_commands.json`；多项目工作区会显示 QuickPick，可选择单一项目或 **All Projects** |
+| `HT32: 重新生成 Makefile` | 从 `project.meta.json` 重新生成 `Makefile`；多项目工作区会显示 QuickPick，可选择单一项目或 **All Projects** |
+| `HT32: 关闭项目` | 关闭当前加载的项目 |
+| `HT32: 清除最近项目` | 清除最近打开列表 |
+| `HT32: 刷新堆栈使用分析` | 手动刷新 Stack Usage Analysis 面板 |
+| `HT32: 更新扩展（在线）` | 从 VS Code Marketplace 检查新版本并自动安装 |
+| `HT32: 从 VSIX 安装扩展` | 打开文件选择器，安装本机 `.vsix` 包 |
+| `HT32: 更新设备套件（在线）` | 从 Holtek 官网下载并安装缺少的 DFP packs |
+| `HT32: 从 Pack 文件安装设备套件` | 打开文件选择器，安装一个或多个本机 `.pack` 文件 |
 
 > **注意：** Device Pack 的用途是让 pyocd 识别原本不支持的 MCU 型号，只对使用 **pyocd** 的 debug 设置有效。若使用 OpenOCD，它有自己的内置脚本，安装 Pack 不会有任何影响。
 
