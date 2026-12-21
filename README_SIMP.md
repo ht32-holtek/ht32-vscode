@@ -177,10 +177,11 @@ HT32 面板下方的**更新扩展**区块提供两个入口：
 | 树状根节点（`.ht32vs`） | 重命名项目文件 |
 | 子项目节点 | 上移、下移、在资源管理器中打开文件夹、移除项目（从列表移除）、添加组 |
 | 组 | 新建文件、加入现有文件、添加组（在此组下添加子组）、移除 / 删除... |
-| 文件 | 文件设置...（排除编译 / Execute-only / ROM region）、移除 / 删除... |
+| 文件 | 文件设置...（排除编译 / 仅执行 / ROM 区域 / 从 RAM 执行）、移除 / 删除... |
 | Linker 文件（`.ld`） | 移除 / 删除... |
 
-<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/12-s.jpg" width="300" style="border:1px solid #ccc; border-radius:4px; padding:3px;"><br>
+<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/12-1-s.jpg" width="300" style="border:1px solid #ccc; border-radius:4px; padding:3px;"><br>
+<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/12-2-s.jpg" width="300" style="border:1px solid #ccc; border-radius:4px; padding:3px;"><br>
 ---
 
 <br>
@@ -211,7 +212,7 @@ HT32 面板下方的**更新扩展**区块提供两个入口：
 当前只有**一个**子项目，添加第二个时将提示输入**多项目文件名**（默认为项目根目录名称）。确认后生成：
 
 <img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/5-2-s.jpg" width="800" style="border:1px solid #ccc; border-radius:4px; padding:3px;"><br>
-<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/5-3-s.jpg" width="300" style="border:1px solid #ccc; border-radius:4px; padding:3px;"><br>
+<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/5-3-s.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;"><br>
 
 | 文件 | 内容 | 说明 |
 |------|------|------|
