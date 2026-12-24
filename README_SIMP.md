@@ -702,7 +702,7 @@ int main(void) {
 | 额外 LDFLAGS | 直接传给链接器的附加标志。常见用途：`-Wl,--wrap=FunctionName`（拦截并替换特定函数）、`-Wl,--defsym=__heap_size=0x400`（覆盖链接器符号值）。完整选项请参考 [GNU ld manual](https://sourceware.org/binutils/docs/ld/)。 |
 | Linker Script | 链接脚本路径（相对于 build 目录） |
 
-<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/15-3.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
+<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/15-3-s.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
 ---
 
@@ -722,7 +722,7 @@ int main(void) {
 | DFP 路径 | 自定义 DFP 路径 |
 | SVD 文件 | 外设寄存器 SVD 文件（空白 = 自动检测） |
 
-<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/16-s.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
+<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/16-1-s.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
 #### Flash Loaders
 
@@ -735,9 +735,24 @@ int main(void) {
 | 算法 RAM | 覆盖 Flash 烧录算法使用的 RAM 起址与大小；留空则使用设备默认值 |
 | Extra Loader | 附加外部 Flash Loader（额外 Loader，例如 SPI Flash） |
 
-<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/17-s.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
+<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/16-2-s.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
 > 若使用 J-Link 搭配 OpenOCD，Windows 需将驱动更换为 WinUSB。切换后 SEGGER 工具（Keil、J-Flash 等）将无法识别 J-Link，还原方式为重新安装 SEGGER J-Link Software。搭配 pyOCD 则无需更换驱动。
+
+#### MCU 调试控制寄存器
+
+HT32 MCU 内建调试控制寄存器，用于控制 CPU 在断点暂停时各外设的行为。以下为标准系列选项，不同系列有不同的选项。
+
+| 设置项目 | 说明 |
+|----------|------|
+| **配置 MCU 调试控制寄存器** | 总开关。勾选后每次调试连接时写入寄存器；取消勾选则不修改寄存器（等同 Keil DebugSupport.ini 默认的 `if(0)`）。默认：**开启** |
+| WDT 调试模式启用 (DBWDT) | CPU 暂停时冻结 WDT 计数器，防止断点调试期间发生看门狗复位。**使用 RAM 软件断点时建议启用。** 默认：**开启** |
+| 调试睡眠模式 (DBSLP) | 调试暂停期间在 Sleep 模式下维持 LDO/FCLK/HCLK |
+| 调试深度睡眠模式 1 (DBDSLP1) | 调试暂停期间在 Deep-Sleep 1 模式下维持 LDO/FCLK/HCLK |
+| 调试深度睡眠模式 2 (DBDSLP2) | 调试暂停期间在 Deep-Sleep 2 模式下维持 LDO/FCLK/HCLK |
+| 调试省电模式 (DBPD) | 调试暂停期间在 Power-Down 模式下维持 LDO/FCLK/HCLK |
+
+<img src="https://raw.githubusercontent.com/ht32-holtek/ht32-vscode/main/media/16-3-s.jpg" width="500" style="border:1px solid #ccc; border-radius:4px; padding:3px;">
 
 ---
 
